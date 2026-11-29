@@ -1,35 +1,34 @@
-# AddRecipe
+# Add Recipe
 
 > This website helps take a recipe and turn it into JSON format for my main [family recipe website](https://family-recipes.ryan-brock.com/). <br/>
-> [Live - Add Recipe Website](https://add-recipe.ryan-brock.com/)
+> [Live - Add Recipe](https://add-recipe.ryan-brock.com/)
 
-Screenshot:
 ![preview](/screenshot/main.png)
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
-- [What's My Purpose?](#-whats-my-purpose)
-- [How to Use](#-how-to-use)
-- [Technologies](#-technologies)
-- [Getting Started (Local Setup)](#-getting-started-local-setup)
+- [What's My Purpose?](#whats-my-purpose)
+- [How to Use](#how-to-use)
+- [Technologies](#technologies)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
   - [Run Locally](#run-locally)
   - [Test](#test)
-  - [GitHub Hooks](#github-hooks)
+  - [GitHub Actions](#github-actions)
   - [Build](#build)
   - [Deploy](#deploy)
-- [How to Contribute](#-how-to-contribute)
+- [How to Contribute](#how-to-contribute)
 
 ---
 
-## 🧠 What's My Purpose?
+## What's My Purpose?
 
-This is a server side single-page angular frontend created to asssit in taking a recipe and turn it into JSON format for my main [family recipe website](https://family-recipes.ryan-brock.com/). After clicking 'Save Recipe', the payload is submitted to the pending recipe endpoint for review. <br/>
+This is a client side single-page Angular frontend created to assist in taking a recipe and turn it into JSON format for my main [family recipe website](https://family-recipes.ryan-brock.com/). After clicking 'Save Recipe', the payload is submitted to the pending recipe endpoint for review. <br/>
 
 ---
 
-## 🚦 How to Use
+## How to Use
 
 Fill this form out and click `Save Recipe` to submit your recipe for review on the [family recipe website](https://family-recipes.ryan-brock.com/).
 
@@ -47,11 +46,10 @@ Fill this form out and click `Save Recipe` to submit your recipe for review on t
     - Description
 
 Screenshot:
-![preview](/screenshot/main.png)
 
 ---
 
-## 🛠 Technologies
+## Technologies
 
 - Framework: `Angular 22`
 - Language: `TypeScript 6`
@@ -62,12 +60,10 @@ Screenshot:
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
-* Install [node](https://nodejs.org/en) - v19 is needed (v22 also works)
-* Clone [repo](https://github.com/rbrock44/add-recipe)
-
----
+- Install [Node](https://nodejs.org/en) 24 (pinned in `.nvmrc`)
+- Clone the [repo](https://github.com/rbrock44/add-recipe)
 
 ### Run Locally
 
@@ -76,42 +72,39 @@ npm install
 npm start
 ```
 
----
+Opens at `http://localhost:4200`.
 
 ### Test
 
-- Unit
-    - `ng test` || `npm run test`
-- Integration
-    - `ng e2e` || `npm run e2e`
+```
+npm test
+```
 
----
+Unit tests run with Karma.
 
-### Github Hooks
+### GitHub Actions
 
-- Build
-    - Trigger: On Push to Main
-    - Action(s): Builds application, writes runtime API config, then deploys build output to GitHub Pages
-- Required Secret(s)
-    - `PENDING_RECIPE_TOKEN`: Token sent to the pending recipe endpoint in the `x-recipe-token` header
-
----
+- `deploy.yml`
+    - Trigger: push to `master`
+    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, writes `app-config.js` with the delete recipe token, adds the `CNAME`, publishes `dist/add-recipe/browser` to GitHub Pages
+    - Required secrets:
+        - `DELETE_RECIPE_TOKEN`: written into `app-config.js` at build time; the build fails without it
 
 ### Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+npm run build
+```
 
----
+Output goes to `dist/add-recipe/`.
 
 ### Deploy
 
-Run `npm run prod` to build and deploy the project. Make sure to be on `master` and that it is up to date before running the command. It's really meant to be a CI/CD action
+Pushing to `master` deploys through GitHub Actions. `npm run prod` builds and publishes from your machine with `gh-pages`, but CI is the normal path.
 
 ---
 
-## 🤝 How to Contribute
+## How to Contribute
 
 Found a typo or a small, obvious fix? Open a PR directly.
 Want to change behavior or add something bigger? Open an issue first so we can talk it through before you put in the work.
-
----
