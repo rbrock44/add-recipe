@@ -3,6 +3,7 @@ import {AbstractControl, FormBuilder, FormGroup, FormArray, Validators, Reactive
 import {Recipe} from '../../models/recipe.interface';
 import {CATEGORIES} from '../../models/category.enum';
 import {buildRecipePayload} from '../../utils/recipe-transform';
+import {getAppConfig} from '../../utils/app-config';
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {MatDividerModule} from '@angular/material/divider';
 import {MatIconModule} from '@angular/material/icon';
@@ -36,8 +37,6 @@ export class RecipeFormComponent implements OnInit {
   recipeForm: FormGroup = new FormGroup('');
   categories = CATEGORIES;
   isSaving = false;
-  // Backend endpoint - no API key needed on client side
-  private readonly pendingRecipeUrl = '/api/recipe/pending';
 
   constructor(
     private fb: FormBuilder,
@@ -112,8 +111,9 @@ export class RecipeFormComponent implements OnInit {
     const recipeData: Recipe = buildRecipePayload(this.recipeForm.value);
 
     this.isSaving = true;
-    // Call backend endpoint - API key is handled securely on the server
-    this.http.post(this.pendingRecipeUrl, recipeData).subscribe({
+    // The submit key only allows submitting; reviewing and publishing need the admin key
+    const { pendingRecipeUrl, submitApiKey } = getAppConfig();
+    this.http.post(pendingRecipeUrl, recipeData, { headers: { 'X-API-Key': submitApiKey } }).subscribe({
       next: () => {
         this.isSaving = false;
         this.resetForm();

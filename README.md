@@ -24,7 +24,7 @@
 
 ## What's My Purpose?
 
-This is a client side single-page Angular frontend created to assist in taking a recipe and turn it into JSON format for my main [family recipe website](https://family-recipes.ryan-brock.com/). After clicking 'Save Recipe', the payload is submitted to the pending recipe endpoint for review. <br/>
+This is a prerendered single-page Angular frontend created to assist in taking a recipe and turn it into JSON format for my main [family recipe website](https://family-recipes.ryan-brock.com/). After clicking 'Save Recipe', the payload is sent straight to the [home-page-api](https://github.com/rbrock44/home-page-api) pending recipe endpoint. It waits there until it is approved on [home-page](https://home-page.ryan-brock.com/recipes), then family-recipes publishes it. <br/>
 
 ---
 
@@ -72,7 +72,7 @@ npm install
 npm start
 ```
 
-Opens at `http://localhost:4200`.
+Opens at `http://localhost:4200`. Saving needs a submit key: put it in `submitApiKey` in `public/app-config.js` (don't commit it), or saves come back 401.
 
 ### Test
 
@@ -86,9 +86,9 @@ Unit tests run with Karma.
 
 - `deploy.yml`
     - Trigger: push to `master`
-    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, writes `app-config.js` with the delete recipe token, adds the `CNAME`, publishes `dist/add-recipe/browser` to GitHub Pages
+    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, writes `app-config.js` with the submit key, adds the `CNAME`, publishes `dist/add-recipe/browser` to GitHub Pages
     - Required secrets:
-        - `DELETE_RECIPE_TOKEN`: written into `app-config.js` at build time; the build fails without it
+        - `RECIPE_SUBMIT_API_KEY`: written into `app-config.js` at build time and sent as `X-API-Key`. It can only submit recipes, so it is safe in public JS. The build fails without it
 
 ### Build
 
