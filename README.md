@@ -54,7 +54,7 @@ Screenshot:
 - Framework: `Angular 22`
 - Language: `TypeScript 6`
 - UI: `Angular Material 22`
-- Testing: `Karma 6`
+- Testing: `Vitest 5`
 - Runtime: `Node 24`
 - Deployment: `GitHub Pages`
 
@@ -80,13 +80,13 @@ Opens at `http://localhost:4200`. Saving needs a submit key: put it in `submitAp
 npm test
 ```
 
-Unit tests run with Karma.
+Unit tests run with Vitest.
 
 ### GitHub Actions
 
 - `deploy.yml`
     - Trigger: push to `master`
-    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, writes `app-config.js` with the submit key, adds the `CNAME`, publishes `dist/add-recipe/browser` to GitHub Pages
+    - Steps: installs dependencies, runs unit tests (`ng test --watch=false`), builds with `npm run deploy`, writes `app-config.js` with the submit key, adds the `CNAME`, publishes `dist/add-recipe/browser` to GitHub Pages
     - Required secrets:
         - `RECIPE_SUBMIT_API_KEY`: written into `app-config.js` at build time and sent as `X-API-Key`. It can only submit recipes, so it is safe in public JS. The build fails without it
 
